@@ -1,0 +1,10 @@
+package com.manikandan.applock.domain
+
+import kotlinx.coroutines.flow.Flow
+
+interface SettingsRepository {
+    val relockPolicy: Flow<RelockPolicy>
+    val biometricEnabled: Flow<Boolean>
+    suspend fun setRelockPolicy(policy: RelockPolicy)
+    suspend fun setBiometricEnabled(enabled: Boolean)
+}
