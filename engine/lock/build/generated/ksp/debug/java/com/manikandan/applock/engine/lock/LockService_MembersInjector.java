@@ -1,5 +1,6 @@
 package com.manikandan.applock.engine.lock;
 
+import com.manikandan.applock.domain.CredentialManager;
 import com.manikandan.applock.domain.ForegroundAppDetector;
 import com.manikandan.applock.domain.UnlockSessions;
 import dagger.MembersInjector;
@@ -29,22 +30,28 @@ public final class LockService_MembersInjector implements MembersInjector<LockSe
 
   private final Provider<UnlockSessions> unlockSessionsProvider;
 
+  private final Provider<CredentialManager> credentialManagerProvider;
+
   private LockService_MembersInjector(Provider<ForegroundAppDetector> detectorProvider,
-      Provider<UnlockSessions> unlockSessionsProvider) {
+      Provider<UnlockSessions> unlockSessionsProvider,
+      Provider<CredentialManager> credentialManagerProvider) {
     this.detectorProvider = detectorProvider;
     this.unlockSessionsProvider = unlockSessionsProvider;
+    this.credentialManagerProvider = credentialManagerProvider;
   }
 
   @Override
   public void injectMembers(LockService instance) {
     injectDetector(instance, detectorProvider.get());
     injectUnlockSessions(instance, unlockSessionsProvider.get());
+    injectCredentialManager(instance, credentialManagerProvider.get());
   }
 
   public static MembersInjector<LockService> create(
       Provider<ForegroundAppDetector> detectorProvider,
-      Provider<UnlockSessions> unlockSessionsProvider) {
-    return new LockService_MembersInjector(detectorProvider, unlockSessionsProvider);
+      Provider<UnlockSessions> unlockSessionsProvider,
+      Provider<CredentialManager> credentialManagerProvider) {
+    return new LockService_MembersInjector(detectorProvider, unlockSessionsProvider, credentialManagerProvider);
   }
 
   @InjectedFieldSignature("com.manikandan.applock.engine.lock.LockService.detector")
@@ -55,5 +62,11 @@ public final class LockService_MembersInjector implements MembersInjector<LockSe
   @InjectedFieldSignature("com.manikandan.applock.engine.lock.LockService.unlockSessions")
   public static void injectUnlockSessions(LockService instance, UnlockSessions unlockSessions) {
     instance.unlockSessions = unlockSessions;
+  }
+
+  @InjectedFieldSignature("com.manikandan.applock.engine.lock.LockService.credentialManager")
+  public static void injectCredentialManager(LockService instance,
+      CredentialManager credentialManager) {
+    instance.credentialManager = credentialManager;
   }
 }

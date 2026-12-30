@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import com.manikandan.applock.domain.CredentialManager
 import com.manikandan.applock.domain.ForegroundAppDetector
 import com.manikandan.applock.domain.UnlockSessions
 import dagger.hilt.android.AndroidEntryPoint
@@ -31,6 +32,9 @@ class LockService : Service() {
 
     @Inject
     lateinit var unlockSessions: UnlockSessions
+
+    @Inject
+    lateinit var credentialManager: CredentialManager
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var lastDetectedPackage: String? = null
@@ -117,7 +121,11 @@ class LockService : Service() {
     private fun startDetectionLoop() {
         serviceScope.launch {
             detector.foregroundPackage.collect { pkg ->
-                processDetectedPackage(pkg)
+                if (credentialManager.hasPin()) {
+                    processDetectedPackage(pkg)
+                } else {
+                    Log.d("AppLockDetect", "No PIN set yet. Skipping locking.")
+                }
             }
         }
     }

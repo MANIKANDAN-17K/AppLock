@@ -11,7 +11,7 @@ import javax.inject.Singleton
 @Singleton
 class CredentialManagerImpl @Inject constructor(
     private val storage: SecurityStorage,
-    private val hmacSigner: (ByteArray) -> ByteArray,
+    private val hmacSigner: @JvmSuppressWildcards (ByteArray) -> ByteArray,
     private val clock: () -> Long
 ) : CredentialManager {
 

@@ -28,12 +28,12 @@ import kotlin.jvm.functions.Function1;
 public final class CredentialManagerImpl_Factory implements Factory<CredentialManagerImpl> {
   private final Provider<SecurityStorage> storageProvider;
 
-  private final Provider<Function1<? super byte[], byte[]>> hmacSignerProvider;
+  private final Provider<Function1<byte[], byte[]>> hmacSignerProvider;
 
   private final Provider<Function0<Long>> clockProvider;
 
   private CredentialManagerImpl_Factory(Provider<SecurityStorage> storageProvider,
-      Provider<Function1<? super byte[], byte[]>> hmacSignerProvider,
+      Provider<Function1<byte[], byte[]>> hmacSignerProvider,
       Provider<Function0<Long>> clockProvider) {
     this.storageProvider = storageProvider;
     this.hmacSignerProvider = hmacSignerProvider;
@@ -46,13 +46,13 @@ public final class CredentialManagerImpl_Factory implements Factory<CredentialMa
   }
 
   public static CredentialManagerImpl_Factory create(Provider<SecurityStorage> storageProvider,
-      Provider<Function1<? super byte[], byte[]>> hmacSignerProvider,
+      Provider<Function1<byte[], byte[]>> hmacSignerProvider,
       Provider<Function0<Long>> clockProvider) {
     return new CredentialManagerImpl_Factory(storageProvider, hmacSignerProvider, clockProvider);
   }
 
   public static CredentialManagerImpl newInstance(SecurityStorage storage,
-      Function1<? super byte[], byte[]> hmacSigner, Function0<Long> clock) {
+      Function1<byte[], byte[]> hmacSigner, Function0<Long> clock) {
     return new CredentialManagerImpl(storage, hmacSigner, clock);
   }
 }

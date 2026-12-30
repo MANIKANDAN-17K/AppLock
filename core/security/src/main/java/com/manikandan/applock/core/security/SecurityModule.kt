@@ -23,7 +23,7 @@ object SecurityModule {
 
     @Provides
     @Singleton
-    fun provideHmacSigner(): (ByteArray) -> ByteArray {
+    fun provideHmacSigner(): @JvmSuppressWildcards (ByteArray) -> ByteArray {
         return KeystoreHmacSigner()
     }
 
@@ -31,7 +31,7 @@ object SecurityModule {
     @Singleton
     fun provideCredentialManager(
         storage: SecurityStorage,
-        hmacSigner: (ByteArray) -> ByteArray
+        hmacSigner: @JvmSuppressWildcards (ByteArray) -> ByteArray
     ): CredentialManager {
         return CredentialManagerImpl(
             storage = storage,

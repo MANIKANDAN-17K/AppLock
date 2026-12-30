@@ -29,10 +29,10 @@ import kotlin.jvm.functions.Function1;
 public final class SecurityModule_ProvideCredentialManagerFactory implements Factory<CredentialManager> {
   private final Provider<SecurityStorage> storageProvider;
 
-  private final Provider<Function1<? super byte[], byte[]>> hmacSignerProvider;
+  private final Provider<Function1<byte[], byte[]>> hmacSignerProvider;
 
   private SecurityModule_ProvideCredentialManagerFactory(Provider<SecurityStorage> storageProvider,
-      Provider<Function1<? super byte[], byte[]>> hmacSignerProvider) {
+      Provider<Function1<byte[], byte[]>> hmacSignerProvider) {
     this.storageProvider = storageProvider;
     this.hmacSignerProvider = hmacSignerProvider;
   }
@@ -44,12 +44,12 @@ public final class SecurityModule_ProvideCredentialManagerFactory implements Fac
 
   public static SecurityModule_ProvideCredentialManagerFactory create(
       Provider<SecurityStorage> storageProvider,
-      Provider<Function1<? super byte[], byte[]>> hmacSignerProvider) {
+      Provider<Function1<byte[], byte[]>> hmacSignerProvider) {
     return new SecurityModule_ProvideCredentialManagerFactory(storageProvider, hmacSignerProvider);
   }
 
   public static CredentialManager provideCredentialManager(SecurityStorage storage,
-      Function1<? super byte[], byte[]> hmacSigner) {
+      Function1<byte[], byte[]> hmacSigner) {
     return Preconditions.checkNotNullFromProvides(SecurityModule.INSTANCE.provideCredentialManager(storage, hmacSigner));
   }
 }

@@ -19,7 +19,8 @@ import androidx.compose.ui.unit.dp
 fun PinSetupScreen(
     onNavigateToOnboarding: () -> Unit,
     onNavigateToAppList: () -> Unit,
-    onNavigateToSettings: () -> Unit
+    onNavigateToSettings: () -> Unit,
+    onNavigateToChangePin: () -> Unit
 ) {
     Scaffold { paddingValues ->
         Column(
@@ -35,6 +36,10 @@ fun PinSetupScreen(
                 style = MaterialTheme.typography.headlineMedium
             )
             Spacer(modifier = Modifier.height(24.dp))
+            Button(onClick = onNavigateToChangePin) {
+                Text(text = "Change PIN")
+            }
+            Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onNavigateToOnboarding) {
                 Text(text = "Go to Onboarding")
             }
