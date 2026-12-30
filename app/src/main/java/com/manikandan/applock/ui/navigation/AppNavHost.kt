@@ -5,13 +5,16 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.manikandan.applock.ui.debug.DetectionTracker
 import com.manikandan.applock.ui.screens.AppListScreen
+import com.manikandan.applock.ui.screens.DebugScreen
 import com.manikandan.applock.ui.screens.OnboardingScreen
 import com.manikandan.applock.ui.screens.PinSetupScreen
 import com.manikandan.applock.ui.screens.SettingsScreen
 
 @Composable
 fun AppNavHost(
+    detectionTracker: DetectionTracker,
     navController: NavHostController = rememberNavController()
 ) {
     NavHost(
@@ -22,7 +25,8 @@ fun AppNavHost(
             OnboardingScreen(
                 onNavigateToAppList = { navController.navigate(Screen.AppList.route) },
                 onNavigateToPinSetup = { navController.navigate(Screen.PinSetup.route) },
-                onNavigateToSettings = { navController.navigate(Screen.Settings.route) }
+                onNavigateToSettings = { navController.navigate(Screen.Settings.route) },
+                onNavigateToDebug = { navController.navigate(Screen.Debug.route) }
             )
         }
         composable(Screen.AppList.route) {
@@ -44,6 +48,12 @@ fun AppNavHost(
                 onNavigateToOnboarding = { navController.navigate(Screen.Onboarding.route) },
                 onNavigateToAppList = { navController.navigate(Screen.AppList.route) },
                 onNavigateToPinSetup = { navController.navigate(Screen.PinSetup.route) }
+            )
+        }
+        composable(Screen.Debug.route) {
+            DebugScreen(
+                detectionTracker = detectionTracker,
+                onNavigateBack = { navController.popBackStack() }
             )
         }
     }

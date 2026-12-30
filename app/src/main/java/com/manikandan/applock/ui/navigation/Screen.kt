@@ -5,4 +5,5 @@ sealed class Screen(val route: String) {
     object AppList : Screen("app_list")
     object PinSetup : Screen("pin_setup")
     object Settings : Screen("settings")
+    object Debug : Screen("debug")
 }

@@ -19,7 +19,8 @@ import androidx.compose.ui.unit.dp
 fun OnboardingScreen(
     onNavigateToAppList: () -> Unit,
     onNavigateToPinSetup: () -> Unit,
-    onNavigateToSettings: () -> Unit
+    onNavigateToSettings: () -> Unit,
+    onNavigateToDebug: () -> Unit
 ) {
     Scaffold { paddingValues ->
         Column(
@@ -45,6 +46,10 @@ fun OnboardingScreen(
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onNavigateToSettings) {
                 Text(text = "Go to Settings")
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+            Button(onClick = onNavigateToDebug) {
+                Text(text = "Go to Debug Screen")
             }
         }
     }

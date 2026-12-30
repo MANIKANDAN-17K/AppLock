@@ -1,0 +1,9 @@
+com.manikandan.applock.engine.detection-pngs-0 /home/manikandan/AndroidStudioProjects/AppLock/engine/detection/build/generated/res/pngs/debug
+com.manikandan.applock.engine.detection-updated_navigation_xml-1 /home/manikandan/AndroidStudioProjects/AppLock/engine/detection/build/generated/updated_navigation_xml/debug
+com.manikandan.applock.engine.detection-mergeDebugResources-2 /home/manikandan/AndroidStudioProjects/AppLock/engine/detection/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.manikandan.applock.engine.detection-mergeDebugResources-3 /home/manikandan/AndroidStudioProjects/AppLock/engine/detection/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.manikandan.applock.engine.detection-debug-4 /home/manikandan/AndroidStudioProjects/AppLock/engine/detection/build/intermediates/merged_res/debug/mergeDebugResources
+com.manikandan.applock.engine.detection-debug-5 /home/manikandan/AndroidStudioProjects/AppLock/engine/detection/build/intermediates/packaged_res/debug/packageDebugResources
+com.manikandan.applock.engine.detection-debug-6 /home/manikandan/AndroidStudioProjects/AppLock/engine/detection/src/debug/res
+com.manikandan.applock.engine.detection-main-7 /home/manikandan/AndroidStudioProjects/AppLock/engine/detection/src/main/res
+gradleHome-0 /home/manikandan/.gradle

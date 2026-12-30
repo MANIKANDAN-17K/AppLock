@@ -56,33 +56,21 @@ class UnlockSessionsImpl(
     override fun onAppChanged(packageName: String) {
         val previousApp = currentForegroundApp
         if (previousApp != null && previousApp != packageName) {
-            when (getRelockPolicy()) {
-                RelockPolicy.IMMEDIATELY -> {
+            if (unlockedApps.contains(previousApp)) {
+                departedApps[previousApp] = clock()
+                if (getRelockPolicy() == RelockPolicy.IMMEDIATELY) {
                     unlockedApps.remove(previousApp)
                     departedApps.remove(previousApp)
-                }
-                RelockPolicy.AFTER_1_MIN -> {
-                    departedApps[previousApp] = clock()
-                }
-                RelockPolicy.ON_SCREEN_OFF -> {
-                    // Session lasts until screen turns off
                 }
             }
         }
         currentForegroundApp = packageName
 
-        // Check if returning to a departed app
-        if (unlockedApps.contains(packageName)) {
-            val departureTime = departedApps[packageName]
-            if (departureTime != null) {
-                val elapsedTime = clock() - departureTime
-                if (elapsedTime >= 60_000L) {
-                    unlockedApps.remove(packageName)
-                    departedApps.remove(packageName)
-                } else {
-                    departedApps.remove(packageName)
-                }
-            }
+        if (needsLock(packageName)) {
+            // Policy check expired or requires lock
+        } else {
+            // App is still validly unlocked; clear departure timestamp upon return
+            departedApps.remove(packageName)
         }
     }
 
