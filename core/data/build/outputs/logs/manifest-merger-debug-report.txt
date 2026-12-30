@@ -1,0 +1,28 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml:2:1-11:12
+INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml:2:1-11:12
+	package
+		INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml:2:11-69
+queries
+ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml:4:5-9:15
+intent#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml:5:9-8:18
+action#android.intent.action.MAIN
+ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml:6:13-65
+	android:name
+		ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml:6:21-62
+category#android.intent.category.LAUNCHER
+ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml:7:13-73
+	android:name
+		ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml:7:23-70
+uses-sdk
+INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml
+INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/data/src/main/AndroidManifest.xml

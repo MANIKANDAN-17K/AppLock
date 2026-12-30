@@ -19,5 +19,7 @@ dependencyResolutionManagement {
 rootProject.name = "AppLock"
 include(":app")
 include(":core:domain")
+include(":core:data")
+include(":core:security")
 include(":engine:detection")
 include(":engine:lock")

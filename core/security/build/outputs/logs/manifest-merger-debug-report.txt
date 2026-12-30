@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/security/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10050204577916612212.xml:2:13-83
+INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/security/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10050204577916612212.xml:2:13-83
+	package
+		INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/security/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10050204577916612212.xml
+	xmlns:android
+		ADDED from /home/manikandan/AndroidStudioProjects/AppLock/core/security/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10050204577916612212.xml:2:23-81
+uses-sdk
+INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/security/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10050204577916612212.xml reason: use-sdk injection requested
+INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/security/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10050204577916612212.xml
+INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/security/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10050204577916612212.xml
+	android:targetSdkVersion
+		INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/security/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10050204577916612212.xml
+	android:minSdkVersion
+		INJECTED from /home/manikandan/AndroidStudioProjects/AppLock/core/security/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10050204577916612212.xml
