@@ -20,3 +20,4 @@ rootProject.name = "AppLock"
 include(":app")
 include(":core:domain")
 include(":engine:detection")
+include(":engine:lock")

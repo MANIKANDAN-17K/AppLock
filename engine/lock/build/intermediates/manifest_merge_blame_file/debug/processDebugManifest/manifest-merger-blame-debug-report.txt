@@ -1,0 +1,60 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.manikandan.applock.engine.lock" >
+4
+5    <uses-sdk android:minSdkVersion="26" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+7-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:4:5-77
+7-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:4:22-74
+8    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+8-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:5:5-89
+8-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:5:22-86
+9    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+9-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:6:5-78
+9-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:6:22-75
+10    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+10-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:7:5-77
+10-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:7:22-74
+11
+12    <application>
+12-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:9:5-28:19
+13        <service
+13-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:10:9-18:19
+14            android:name="com.manikandan.applock.engine.lock.LockService"
+14-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:11:13-40
+15            android:enabled="true"
+15-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:12:13-35
+16            android:exported="false"
+16-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:13:13-37
+17            android:foregroundServiceType="specialUse" >
+17-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:14:13-55
+18            <property
+18-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:15:13-17:120
+19                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+19-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:16:17-76
+20                android:value="AppLock protection service to detect and present lock UI for protected applications." />
+20-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:17:17-117
+21        </service>
+22
+23        <activity
+23-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:20:9-27:58
+24            android:name="com.manikandan.applock.engine.lock.LockScreenActivity"
+24-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:21:13-47
+25            android:excludeFromRecents="true"
+25-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:25:13-46
+26            android:exported="false"
+26-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:22:13-37
+27            android:launchMode="singleInstance"
+27-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:23:13-48
+28            android:taskAffinity="com.manikandan.applock.lockscreen"
+28-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:24:13-69
+29            android:theme="@style/Theme.AppLock"
+29-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:26:13-49
+30            android:windowSoftInputMode="adjustResize" />
+30-->/home/manikandan/AndroidStudioProjects/AppLock/engine/lock/src/main/AndroidManifest.xml:27:13-55
+31    </application>
+32
+33</manifest>

@@ -41,6 +41,7 @@ android {
 dependencies {
     implementation(project(":core:domain"))
     implementation(project(":engine:detection"))
+    implementation(project(":engine:lock"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
