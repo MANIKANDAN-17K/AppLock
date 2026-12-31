@@ -16,11 +16,11 @@ import com.manikandan.applock.feature.auth.AuthViewModel
 import com.manikandan.applock.feature.auth.ChangePinScreen
 import com.manikandan.applock.feature.auth.CreatePinScreen
 import com.manikandan.applock.feature.auth.VerifyPinScreen
+import com.manikandan.applock.feature.settings.SettingsScreen
 import com.manikandan.applock.ui.debug.DetectionTracker
 import com.manikandan.applock.ui.screens.DebugScreen
 import com.manikandan.applock.ui.screens.OnboardingScreen
 import com.manikandan.applock.ui.screens.PinSetupScreen
-import com.manikandan.applock.ui.screens.SettingsScreen
 
 @Composable
 fun AppNavHost(

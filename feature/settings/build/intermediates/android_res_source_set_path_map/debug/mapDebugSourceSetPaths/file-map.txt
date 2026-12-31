@@ -1,0 +1,9 @@
+com.manikandan.applock.feature.settings-pngs-0 /home/manikandan/AndroidStudioProjects/AppLock/feature/settings/build/generated/res/pngs/debug
+com.manikandan.applock.feature.settings-updated_navigation_xml-1 /home/manikandan/AndroidStudioProjects/AppLock/feature/settings/build/generated/updated_navigation_xml/debug
+com.manikandan.applock.feature.settings-mergeDebugResources-2 /home/manikandan/AndroidStudioProjects/AppLock/feature/settings/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.manikandan.applock.feature.settings-mergeDebugResources-3 /home/manikandan/AndroidStudioProjects/AppLock/feature/settings/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.manikandan.applock.feature.settings-debug-4 /home/manikandan/AndroidStudioProjects/AppLock/feature/settings/build/intermediates/merged_res/debug/mergeDebugResources
+com.manikandan.applock.feature.settings-debug-5 /home/manikandan/AndroidStudioProjects/AppLock/feature/settings/build/intermediates/packaged_res/debug/packageDebugResources
+com.manikandan.applock.feature.settings-debug-6 /home/manikandan/AndroidStudioProjects/AppLock/feature/settings/src/debug/res
+com.manikandan.applock.feature.settings-main-7 /home/manikandan/AndroidStudioProjects/AppLock/feature/settings/src/main/res
+gradleHome-0 /home/manikandan/.gradle
