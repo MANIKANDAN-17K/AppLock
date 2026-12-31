@@ -15,6 +15,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.manikandan.applock.domain.CredentialManager
 import com.manikandan.applock.domain.ForegroundAppDetector
+import com.manikandan.applock.domain.LockedAppsRepository
 import com.manikandan.applock.domain.UnlockSessions
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -36,8 +37,14 @@ class LockService : Service() {
     @Inject
     lateinit var credentialManager: CredentialManager
 
+    @Inject
+    lateinit var lockedAppsRepository: LockedAppsRepository
+
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var lastDetectedPackage: String? = null
+
+    @Volatile
+    private var currentLockedPackages: Set<String> = emptySet()
 
     private val screenStateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -120,6 +127,13 @@ class LockService : Service() {
 
     private fun startDetectionLoop() {
         serviceScope.launch {
+            lockedAppsRepository.lockedPackages.collect { packages ->
+                currentLockedPackages = packages
+                Log.d("AppLockDetect", "Updated locked packages list: $packages")
+            }
+        }
+
+        serviceScope.launch {
             detector.foregroundPackage.collect { pkg ->
                 if (credentialManager.hasPin()) {
                     processDetectedPackage(pkg)
@@ -153,7 +167,8 @@ class LockService : Service() {
     }
 
     private fun isPackageLocked(pkg: String): Boolean {
-        return pkg == "com.android.chrome"
+        if (pkg == packageName) return false
+        return currentLockedPackages.contains(pkg)
     }
 
     private fun launchLockScreen(pkg: String) {

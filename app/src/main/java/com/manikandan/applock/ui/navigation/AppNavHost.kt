@@ -11,12 +11,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.manikandan.applock.feature.applist.AppListScreen
 import com.manikandan.applock.feature.auth.AuthViewModel
 import com.manikandan.applock.feature.auth.ChangePinScreen
 import com.manikandan.applock.feature.auth.CreatePinScreen
 import com.manikandan.applock.feature.auth.VerifyPinScreen
 import com.manikandan.applock.ui.debug.DetectionTracker
-import com.manikandan.applock.ui.screens.AppListScreen
 import com.manikandan.applock.ui.screens.DebugScreen
 import com.manikandan.applock.ui.screens.OnboardingScreen
 import com.manikandan.applock.ui.screens.PinSetupScreen

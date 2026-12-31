@@ -46,6 +46,7 @@ dependencies {
     implementation(project(":engine:detection"))
     implementation(project(":engine:lock"))
     implementation(project(":feature:auth"))
+    implementation(project(":feature:applist"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

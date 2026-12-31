@@ -19,6 +19,7 @@
             <option value="$PROJECT_DIR$/engine/detection" />
             <option value="$PROJECT_DIR$/engine/lock" />
             <option value="$PROJECT_DIR$/feature" />
+            <option value="$PROJECT_DIR$/feature/applist" />
             <option value="$PROJECT_DIR$/feature/auth" />
           </set>
         </option>

@@ -2,6 +2,7 @@ package com.manikandan.applock.engine.lock;
 
 import com.manikandan.applock.domain.CredentialManager;
 import com.manikandan.applock.domain.ForegroundAppDetector;
+import com.manikandan.applock.domain.LockedAppsRepository;
 import com.manikandan.applock.domain.UnlockSessions;
 import dagger.MembersInjector;
 import dagger.internal.DaggerGenerated;
@@ -32,12 +33,16 @@ public final class LockService_MembersInjector implements MembersInjector<LockSe
 
   private final Provider<CredentialManager> credentialManagerProvider;
 
+  private final Provider<LockedAppsRepository> lockedAppsRepositoryProvider;
+
   private LockService_MembersInjector(Provider<ForegroundAppDetector> detectorProvider,
       Provider<UnlockSessions> unlockSessionsProvider,
-      Provider<CredentialManager> credentialManagerProvider) {
+      Provider<CredentialManager> credentialManagerProvider,
+      Provider<LockedAppsRepository> lockedAppsRepositoryProvider) {
     this.detectorProvider = detectorProvider;
     this.unlockSessionsProvider = unlockSessionsProvider;
     this.credentialManagerProvider = credentialManagerProvider;
+    this.lockedAppsRepositoryProvider = lockedAppsRepositoryProvider;
   }
 
   @Override
@@ -45,13 +50,15 @@ public final class LockService_MembersInjector implements MembersInjector<LockSe
     injectDetector(instance, detectorProvider.get());
     injectUnlockSessions(instance, unlockSessionsProvider.get());
     injectCredentialManager(instance, credentialManagerProvider.get());
+    injectLockedAppsRepository(instance, lockedAppsRepositoryProvider.get());
   }
 
   public static MembersInjector<LockService> create(
       Provider<ForegroundAppDetector> detectorProvider,
       Provider<UnlockSessions> unlockSessionsProvider,
-      Provider<CredentialManager> credentialManagerProvider) {
-    return new LockService_MembersInjector(detectorProvider, unlockSessionsProvider, credentialManagerProvider);
+      Provider<CredentialManager> credentialManagerProvider,
+      Provider<LockedAppsRepository> lockedAppsRepositoryProvider) {
+    return new LockService_MembersInjector(detectorProvider, unlockSessionsProvider, credentialManagerProvider, lockedAppsRepositoryProvider);
   }
 
   @InjectedFieldSignature("com.manikandan.applock.engine.lock.LockService.detector")
@@ -68,5 +75,11 @@ public final class LockService_MembersInjector implements MembersInjector<LockSe
   public static void injectCredentialManager(LockService instance,
       CredentialManager credentialManager) {
     instance.credentialManager = credentialManager;
+  }
+
+  @InjectedFieldSignature("com.manikandan.applock.engine.lock.LockService.lockedAppsRepository")
+  public static void injectLockedAppsRepository(LockService instance,
+      LockedAppsRepository lockedAppsRepository) {
+    instance.lockedAppsRepository = lockedAppsRepository;
   }
 }
