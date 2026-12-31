@@ -30,6 +30,10 @@ class SettingsRepositoryImpl @Inject constructor(
         prefs[KEY_BIOMETRIC_ENABLED] ?: false
     }
 
+    override val onboardingCompleted: Flow<Boolean> = dataStore.data.map { prefs ->
+        prefs[KEY_ONBOARDING_COMPLETED] ?: false
+    }
+
     override suspend fun setRelockPolicy(policy: RelockPolicy) {
         dataStore.edit { prefs ->
             prefs[KEY_RELOCK_POLICY] = policy.name
@@ -42,8 +46,15 @@ class SettingsRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun setOnboardingCompleted(completed: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[KEY_ONBOARDING_COMPLETED] = completed
+        }
+    }
+
     companion object {
         val KEY_RELOCK_POLICY = stringPreferencesKey("relock_policy")
         val KEY_BIOMETRIC_ENABLED = booleanPreferencesKey("biometric_enabled")
+        val KEY_ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
     }
 }

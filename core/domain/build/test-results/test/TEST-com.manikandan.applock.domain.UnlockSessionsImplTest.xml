@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.manikandan.applock.domain.UnlockSessionsImplTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-30T02:29:19.456Z" hostname="manikandan-vostro-3520" time="0.016">
+<testsuite name="com.manikandan.applock.domain.UnlockSessionsImplTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-31T07:52:07.311Z" hostname="manikandan-vostro-3520" time="0.042">
   <properties/>
-  <testcase name="testImmediatelyPolicy_leavingApp_needsLockReturnsTrue" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.006"/>
-  <testcase name="testPolicySwitchFromOnScreenOffToAfter1Min_after60Seconds_needsLockReturnsTrue" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.0"/>
+  <testcase name="testImmediatelyPolicy_leavingApp_needsLockReturnsTrue" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.012"/>
+  <testcase name="testPolicySwitchFromOnScreenOffToAfter1Min_after60Seconds_needsLockReturnsTrue" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.001"/>
   <testcase name="testOnScreenOffPolicy_leavingApp_remainsUnlockedUntilScreenOff" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.0"/>
   <testcase name="testAfter1MinPolicy_within60Seconds_needsLockReturnsFalse" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.001"/>
-  <testcase name="testScreenOff_endsAllSessions_underOnScreenOffPolicy" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.0"/>
+  <testcase name="testScreenOff_endsAllSessions_underOnScreenOffPolicy" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.001"/>
   <testcase name="testNoUnlockSession_needsLockReturnsTrue" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.0"/>
-  <testcase name="testPolicySwitchFromOnScreenOffToAfter1Min_returningAfter60Seconds_requiresLock" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.0"/>
-  <testcase name="testAfter1MinPolicy_after60Seconds_needsLockReturnsTrue" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.0"/>
+  <testcase name="testPolicySwitchFromOnScreenOffToAfter1Min_returningAfter60Seconds_requiresLock" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.001"/>
+  <testcase name="testAfter1MinPolicy_after60Seconds_needsLockReturnsTrue" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.001"/>
   <testcase name="testMarkUnlocked_needsLockReturnsFalse" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.0"/>
   <testcase name="testScreenOff_endsAllSessions_underAfter1MinPolicy" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.0"/>
-  <testcase name="testScreenOff_endsAllSessions_underImmediatelyPolicy" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.0"/>
+  <testcase name="testScreenOff_endsAllSessions_underImmediatelyPolicy" classname="com.manikandan.applock.domain.UnlockSessionsImplTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

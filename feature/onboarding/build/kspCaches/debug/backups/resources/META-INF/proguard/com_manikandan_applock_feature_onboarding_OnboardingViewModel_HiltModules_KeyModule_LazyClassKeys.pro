@@ -1,0 +1,1 @@
+-keep,allowobfuscation,allowshrinking class com.manikandan.applock.feature.onboarding.OnboardingViewModel
