@@ -4,12 +4,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.manikandan.applock.domain.CredentialManager
 import com.manikandan.applock.domain.PinResult
+import com.manikandan.applock.domain.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -22,11 +25,15 @@ sealed interface AuthState {
 
 @HiltViewModel
 class AuthViewModel @Inject constructor(
-    private val credentialManager: CredentialManager
+    private val credentialManager: CredentialManager,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
     private val _authState = MutableStateFlow<AuthState>(AuthState.Idle)
     val authState: StateFlow<AuthState> = _authState.asStateFlow()
+
+    val isBiometricEnabled: StateFlow<Boolean> = settingsRepository.biometricEnabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     private var countdownJob: Job? = null
     private var firstPinAttempt: CharArray? = null
@@ -50,6 +57,10 @@ class AuthViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    fun setBiometricSuccess() {
+        _authState.value = AuthState.Success
     }
 
     fun createPinStep1(pin: CharArray) {

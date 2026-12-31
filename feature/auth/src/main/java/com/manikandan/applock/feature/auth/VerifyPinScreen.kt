@@ -5,6 +5,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.fragment.app.FragmentActivity
+import com.manikandan.applock.core.designsystem.biometric.BiometricPromptHelper
+import com.manikandan.applock.core.designsystem.biometric.BiometricUtils
 import com.manikandan.applock.core.designsystem.component.PinPad
 
 @Composable
@@ -14,12 +18,30 @@ fun VerifyPinScreen(
     modifier: Modifier = Modifier,
     title: String = "Enter PIN"
 ) {
+    val context = LocalContext.current
     val authState by viewModel.authState.collectAsState()
+    val isBiometricEnabled by viewModel.isBiometricEnabled.collectAsState()
 
     LaunchedEffect(authState) {
         if (authState is AuthState.Success) {
             onPinVerified()
             viewModel.resetState()
+        }
+    }
+
+    LaunchedEffect(isBiometricEnabled) {
+        if (isBiometricEnabled && BiometricUtils.isBiometricEnrolled(context)) {
+            val activity = context as? FragmentActivity
+            if (activity != null) {
+                BiometricPromptHelper.showBiometricPrompt(
+                    activity = activity,
+                    title = title,
+                    subtitle = "Touch the fingerprint sensor",
+                    onSuccess = {
+                        viewModel.setBiometricSuccess()
+                    }
+                )
+            }
         }
     }
 

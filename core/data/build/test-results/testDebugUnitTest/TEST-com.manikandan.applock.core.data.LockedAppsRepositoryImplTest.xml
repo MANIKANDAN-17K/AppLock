@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.manikandan.applock.core.data.LockedAppsRepositoryImplTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-30T14:28:47.566Z" hostname="manikandan-vostro-3520" time="0.07">
+<testsuite name="com.manikandan.applock.core.data.LockedAppsRepositoryImplTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T02:52:08.360Z" hostname="manikandan-vostro-3520" time="0.136">
   <properties/>
-  <testcase name="testSetLocked_true_addsToLockedPackages" classname="com.manikandan.applock.core.data.LockedAppsRepositoryImplTest" time="0.062"/>
+  <testcase name="testSetLocked_true_addsToLockedPackages" classname="com.manikandan.applock.core.data.LockedAppsRepositoryImplTest" time="0.123"/>
   <testcase name="testSetLocked_false_removesFromLockedPackages" classname="com.manikandan.applock.core.data.LockedAppsRepositoryImplTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
