@@ -24,6 +24,9 @@ class SettingsViewModel @Inject constructor(
     val biometricEnabled: StateFlow<Boolean> = settingsRepository.biometricEnabled
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    val protectionEnabled: StateFlow<Boolean> = settingsRepository.protectionEnabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+
     suspend fun hasPin(): Boolean {
         return credentialManager.hasPin()
     }
@@ -37,6 +40,12 @@ class SettingsViewModel @Inject constructor(
     fun setBiometricEnabled(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.setBiometricEnabled(enabled)
+        }
+    }
+
+    fun setProtectionEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setProtectionEnabled(enabled)
         }
     }
 }

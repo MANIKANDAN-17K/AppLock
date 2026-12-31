@@ -1,0 +1,1 @@
+{"className":"com.manikandan.applock.engine.lock.Hilt_BootCompletedReceiver","classAnnotations":["dagger.hilt.android.internal.OnReceiveBytecodeInjectionMarker"],"interfaces":[],"superClasses":["android.content.BroadcastReceiver","java.lang.Object"]}
