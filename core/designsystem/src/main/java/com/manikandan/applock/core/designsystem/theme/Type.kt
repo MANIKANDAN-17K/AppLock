@@ -15,3 +15,10 @@ val Typography = Typography(
         letterSpacing = 0.5.sp
     )
 )
+
+val PinDigitTextStyle = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.SemiBold,
+    fontSize = 32.sp,
+    fontFeatureSettings = "tnum"
+)

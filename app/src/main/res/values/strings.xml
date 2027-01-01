@@ -1,3 +1,22 @@
 <resources>
     <string name="app_name">AppLock</string>
+    <string name="protected_apps_title">Protected Applications</string>
+    <string name="app_lock_settings_title">AppLock Settings</string>
+    <string name="no_matching_apps">No matching apps found</string>
+    <string name="no_locked_apps_yet">No locked apps yet</string>
+    <string name="reset_filters">Reset Filters</string>
+    <string name="search_apps_placeholder">Search apps...</string>
+    <string name="loading_apps">Loading applications...</string>
+    <string name="back_to_apps">Back to Apps</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="pin_setup">PIN Setup</string>
+    <string name="change_pin">Change Security PIN</string>
+    <string name="create_pin_title">Create PIN</string>
+    <string name="confirm_pin_title">Confirm PIN</string>
+    <string name="enter_pin_instruction">Enter a 4 to 6 digit security PIN</string>
+    <string name="reenter_pin_instruction">Re-enter your PIN to confirm</string>
+    <string name="pin_mismatch_error">PINs do not match. Try again.</string>
+    <string name="backspace_content_description">Backspace digit</string>
+    <string name="submit_pin_content_description">Confirm PIN</string>
+    <string name="shield_lock_icon_description">Shield Lock Emblem</string>
 </resources>

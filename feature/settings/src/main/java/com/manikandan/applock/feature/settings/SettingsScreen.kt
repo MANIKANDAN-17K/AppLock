@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,14 +25,22 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -39,6 +48,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,11 +61,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.manikandan.applock.core.designsystem.biometric.BiometricUtils
+import com.manikandan.applock.core.designsystem.theme.LocalAppSemanticColors
 import com.manikandan.applock.domain.RelockPolicy
 import com.manikandan.applock.engine.lock.LockService
 import com.manikandan.applock.feature.auth.AuthViewModel
 import com.manikandan.applock.feature.auth.VerifyPinScreen
+import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     onNavigateToOnboarding: () -> Unit,
@@ -66,6 +79,8 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val semanticColors = LocalAppSemanticColors.current
+    val scope = rememberCoroutineScope()
 
     val isBiometricEnrolled = remember { BiometricUtils.isBiometricEnrolled(context) }
     val biometricReason = remember { BiometricUtils.getBiometricStatusReason(context) }
@@ -75,6 +90,7 @@ fun SettingsScreen(
 
     var pendingBiometricState by remember { mutableStateOf<Boolean?>(null) }
     var pendingProtectionOffState by remember { mutableStateOf(false) }
+    var showRelockSheet by remember { mutableStateOf(false) }
 
     var isUsageGranted by remember { mutableStateOf(checkUsageAccessPermission(context)) }
     var isOverlayGranted by remember { mutableStateOf(Settings.canDrawOverlays(context)) }
@@ -103,6 +119,61 @@ fun SettingsScreen(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    // ModalBottomSheet for Relock Policy Selection
+    val sheetState = rememberModalBottomSheetState()
+    if (showRelockSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showRelockSheet = false },
+            sheetState = sheetState,
+            containerColor = MaterialTheme.colorScheme.surface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp)
+            ) {
+                Text(
+                    text = "Select Relock Policy",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+
+                RelockOptionRow(
+                    label = "Immediately",
+                    description = "Lock as soon as app leaves foreground",
+                    selected = relockPolicy == RelockPolicy.IMMEDIATELY,
+                    onSelect = {
+                        settingsViewModel.setRelockPolicy(RelockPolicy.IMMEDIATELY)
+                        scope.launch { sheetState.hide() }.invokeOnCompletion { showRelockSheet = false }
+                    }
+                )
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                RelockOptionRow(
+                    label = "After 1 minute",
+                    description = "Allow 1 minute grace period after exit",
+                    selected = relockPolicy == RelockPolicy.AFTER_1_MIN,
+                    onSelect = {
+                        settingsViewModel.setRelockPolicy(RelockPolicy.AFTER_1_MIN)
+                        scope.launch { sheetState.hide() }.invokeOnCompletion { showRelockSheet = false }
+                    }
+                )
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                RelockOptionRow(
+                    label = "On screen off",
+                    description = "Lock only when device screen turns off",
+                    selected = relockPolicy == RelockPolicy.ON_SCREEN_OFF,
+                    onSelect = {
+                        settingsViewModel.setRelockPolicy(RelockPolicy.ON_SCREEN_OFF)
+                        scope.launch { sheetState.hide() }.invokeOnCompletion { showRelockSheet = false }
+                    }
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+            }
         }
     }
 
@@ -149,218 +220,330 @@ fun SettingsScreen(
         }
     }
 
-    Scaffold { paddingValues ->
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "Settings",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                )
+            )
+        }
+    ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(16.dp)
+                .padding(horizontal = 16.dp, vertical = 4.dp)
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            Text(
-                text = "Settings",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
-
-            // Section 1: Protection On/Off Switch
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "App Lock Protection",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = if (isServiceRunning) "Protection Active" else "Protection Stopped",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = if (isServiceRunning) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
-                            )
-                        }
-
-                        val missingRequirements = getMissingRequirements(hasPin, isUsageGranted, isOverlayGranted)
-
-                        Switch(
-                            checked = isServiceRunning,
-                            enabled = isServiceRunning || missingRequirements.isEmpty(),
-                            onCheckedChange = { targetState ->
-                                if (targetState) {
-                                    if (missingRequirements.isEmpty()) {
-                                        startLockService(context)
-                                        settingsViewModel.setProtectionEnabled(true)
-                                        isServiceRunning = true
-                                    }
-                                } else {
-                                    pendingProtectionOffState = true
-                                }
-                            }
-                        )
-                    }
-
-                    val missingRequirements = getMissingRequirements(hasPin, isUsageGranted, isOverlayGranted)
-                    if (missingRequirements.isNotEmpty() && !isServiceRunning) {
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "Missing: ${missingRequirements.joinToString(", ")}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error
-                        )
-                    }
-                }
-            }
-
-            // Section 2: Relock Policy
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = "Relock Choice",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    RelockOptionRow(
-                        label = "Immediately",
-                        description = "Lock as soon as app leaves foreground",
-                        selected = relockPolicy == RelockPolicy.IMMEDIATELY,
-                        onSelect = { settingsViewModel.setRelockPolicy(RelockPolicy.IMMEDIATELY) }
-                    )
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                    RelockOptionRow(
-                        label = "After 1 minute",
-                        description = "Allow 1 minute grace period after exit",
-                        selected = relockPolicy == RelockPolicy.AFTER_1_MIN,
-                        onSelect = { settingsViewModel.setRelockPolicy(RelockPolicy.AFTER_1_MIN) }
-                    )
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                    RelockOptionRow(
-                        label = "On screen off",
-                        description = "Lock only when device screen turns off",
-                        selected = relockPolicy == RelockPolicy.ON_SCREEN_OFF,
-                        onSelect = { settingsViewModel.setRelockPolicy(RelockPolicy.ON_SCREEN_OFF) }
-                    )
-                }
-            }
-
-            // Section 3: Fingerprint Unlock Switch
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Row(
+            // Group 1: Security Section
+            Column {
+                Text(
+                    text = "Security",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+                Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .border(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+                            shape = RoundedCornerShape(18.dp)
+                        ),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Fingerprint Unlock",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = if (!isBiometricEnrolled && biometricReason != null) {
-                                biometricReason
-                            } else {
-                                "Use fingerprint sensor to unlock apps"
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = if (!isBiometricEnrolled) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(
-                        checked = biometricEnabled && isBiometricEnrolled,
-                        enabled = isBiometricEnrolled,
-                        onCheckedChange = { targetState ->
-                            pendingBiometricState = targetState
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Fingerprint Unlock",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = if (!isBiometricEnrolled && biometricReason != null) {
+                                        biometricReason
+                                    } else {
+                                        "Use fingerprint sensor to unlock apps"
+                                    },
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = if (!isBiometricEnrolled) semanticColors.warningAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Switch(
+                                checked = biometricEnabled && isBiometricEnrolled,
+                                enabled = isBiometricEnrolled,
+                                onCheckedChange = { targetState ->
+                                    pendingBiometricState = targetState
+                                },
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                                    checkedTrackColor = semanticColors.lockedTint
+                                )
+                            )
                         }
-                    )
-                }
-            }
 
-            // Section 4: Keep AppLock Running (Battery Optimization)
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = "Keep AppLock Running",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = if (isIgnoringBatteryOpt) {
-                            "Battery Status: Unrestricted (Recommended)"
-                        } else {
-                            "Battery Status: Optimized (May close background service)"
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = if (isIgnoringBatteryOpt) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
-                    OutlinedButton(
-                        onClick = { openSystemBatterySettings(context) },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(text = "Open System Battery Settings")
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable(onClick = onNavigateToPinSetup),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "Change Security PIN",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "Update your 4-6 digit master PIN",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Text(
+                                text = "→",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // Samsung Guide
-                    Text(
-                        text = "Samsung Devices (Never Sleeping Apps):",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "1. Open Phone Settings -> Battery and device care.\n" +
-                                "2. Tap Battery -> Background usage limits.\n" +
-                                "3. Tap Never auto-sleeping apps -> Add AppLock.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                 }
             }
 
-            // Navigation Buttons
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                Button(onClick = onNavigateToOnboarding) {
-                    Text(text = "Onboarding")
+            // Group 2: Protection Section
+            Column {
+                Text(
+                    text = "Protection",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+                            shape = RoundedCornerShape(18.dp)
+                        ),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "App Lock Protection",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = if (isServiceRunning) "Protection Active" else "Protection Stopped",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = if (isServiceRunning) semanticColors.activeGreen else semanticColors.warningAmber
+                                )
+                            }
+
+                            val missingRequirements = getMissingRequirements(hasPin, isUsageGranted, isOverlayGranted)
+
+                            Switch(
+                                checked = isServiceRunning,
+                                enabled = isServiceRunning || missingRequirements.isEmpty(),
+                                onCheckedChange = { targetState ->
+                                    if (targetState) {
+                                        if (missingRequirements.isEmpty()) {
+                                            startLockService(context)
+                                            settingsViewModel.setProtectionEnabled(true)
+                                            isServiceRunning = true
+                                        }
+                                    } else {
+                                        pendingProtectionOffState = true
+                                    }
+                                },
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                                    checkedTrackColor = MaterialTheme.colorScheme.primary
+                                )
+                            )
+                        }
+
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { showRelockSheet = true },
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "Relock Choice",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = when (relockPolicy) {
+                                        RelockPolicy.IMMEDIATELY -> "Immediately"
+                                        RelockPolicy.AFTER_1_MIN -> "After 1 minute"
+                                        RelockPolicy.ON_SCREEN_OFF -> "On screen off"
+                                    },
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            Text(
+                                text = "Edit",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
                 }
-                Button(onClick = onNavigateToAppList) {
-                    Text(text = "App List")
-                }
-                Button(onClick = onNavigateToPinSetup) {
-                    Text(text = "PIN Setup")
+            }
+
+            // Group 3: Diagnostics Section
+            Column {
+                Text(
+                    text = "Diagnostics",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+                            shape = RoundedCornerShape(18.dp)
+                        ),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "Usage Access",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = "Permission to detect open apps",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = if (isUsageGranted) semanticColors.activeGreen.copy(alpha = 0.15f) else semanticColors.warningAmber.copy(alpha = 0.15f)
+                            ) {
+                                Text(
+                                    text = if (isUsageGranted) "✓ Granted" else "Missing",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (isUsageGranted) semanticColors.activeGreen else semanticColors.warningAmber,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "Display Over Apps",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = "Overlay lock screen permission",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = if (isOverlayGranted) semanticColors.activeGreen.copy(alpha = 0.15f) else semanticColors.warningAmber.copy(alpha = 0.15f)
+                            ) {
+                                Text(
+                                    text = if (isOverlayGranted) "✓ Granted" else "Missing",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (isOverlayGranted) semanticColors.activeGreen else semanticColors.warningAmber,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "Battery Optimization",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = if (isIgnoringBatteryOpt) "Unrestricted" else "Optimized",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            OutlinedButton(
+                                onClick = { openSystemBatterySettings(context) }
+                            ) {
+                                Text("Open", style = MaterialTheme.typography.labelMedium)
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -389,12 +572,13 @@ private fun RelockOptionRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = description,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
@@ -432,7 +616,7 @@ private fun isLockServiceRunning(context: Context): Boolean {
     val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
     @Suppress("DEPRECATION")
     for (service in manager.getRunningServices(Int.MAX_VALUE)) {
-        if (LockService::class.java.name == service.service.className) {
+        if (service.service.className == "com.manikandan.applock.engine.lock.LockService") {
             return true
         }
     }
@@ -440,7 +624,7 @@ private fun isLockServiceRunning(context: Context): Boolean {
 }
 
 private fun startLockService(context: Context) {
-    val intent = Intent(context, LockService::class.java)
+    val intent = Intent().setClassName(context.packageName, "com.manikandan.applock.engine.lock.LockService")
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         context.startForegroundService(intent)
     } else {
@@ -449,7 +633,7 @@ private fun startLockService(context: Context) {
 }
 
 private fun stopLockService(context: Context) {
-    val intent = Intent(context, LockService::class.java)
+    val intent = Intent().setClassName(context.packageName, "com.manikandan.applock.engine.lock.LockService")
     context.stopService(intent)
 }
 
