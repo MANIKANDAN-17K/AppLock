@@ -1,0 +1,2 @@
+-keep,allowobfuscation,allowshrinking class com.manikandan.applock.feature.applist.AppListViewModel
+-keep,allowobfuscation,allowshrinking class com.manikandan.applock.feature.applist.AppListViewModel

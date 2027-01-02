@@ -1,1 +1,2 @@
 com.manikandan.applock.feature.settings
+drawable ic_settings_custom

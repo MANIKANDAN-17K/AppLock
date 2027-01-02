@@ -1,0 +1,1 @@
+int drawable ic_settings_custom 0x0

@@ -1,0 +1,2 @@
+int drawable ic_locked_state 0x0
+int drawable ic_unlocked_state 0x0

@@ -6,6 +6,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,6 +35,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -53,10 +58,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -373,6 +381,18 @@ private fun AppItemRow(
     val semanticColors = LocalAppSemanticColors.current
     val iconBitmap by rememberAppIcon(appInfo.packageName)
 
+    val scale by animateFloatAsState(
+        targetValue = if (isLocked) 1.15f else 1.0f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
+        label = "lockIconScale"
+    )
+
+    val tintColor = if (isLocked) {
+        semanticColors.lockedTint
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -440,20 +460,27 @@ private fun AppItemRow(
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            // Lock/unlock toggle with lockedTint/unlockedTint feedback
-            Switch(
-                checked = isLocked,
-                onCheckedChange = onToggleLock,
+            // Clickable lock icon button (>= 48.dp touch target, proper contentDescription & stateDescription)
+            IconButton(
+                onClick = { onToggleLock(!isLocked) },
                 modifier = Modifier
                     .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                    .semantics { contentDescription = "Toggle lock for ${appInfo.label}" },
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                    checkedTrackColor = semanticColors.lockedTint,
-                    uncheckedThumbColor = MaterialTheme.colorScheme.outline,
-                    uncheckedTrackColor = semanticColors.unlockedTint.copy(alpha = 0.2f)
+                    .semantics {
+                        contentDescription = if (isLocked) "Unlock ${appInfo.label}" else "Lock ${appInfo.label}"
+                        stateDescription = if (isLocked) "Locked" else "Unlocked"
+                    }
+            ) {
+                Icon(
+                    painter = painterResource(
+                        id = if (isLocked) R.drawable.ic_locked_state else R.drawable.ic_unlocked_state
+                    ),
+                    contentDescription = null,
+                    tint = tintColor,
+                    modifier = Modifier
+                        .size(28.dp)
+                        .scale(scale)
                 )
-            )
+            }
         }
     }
 }

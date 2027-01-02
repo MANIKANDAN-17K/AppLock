@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,11 +29,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,9 +49,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.manikandan.applock.R
 import com.manikandan.applock.ui.theme.AppLockTheme
-import com.manikandan.applock.ui.theme.LocalAppSemanticColors
 import com.manikandan.applock.ui.theme.PinDigitTextStyle
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 @Composable
@@ -64,18 +64,24 @@ fun PinSetupScreen(
     var pinInput by remember { mutableStateOf("") }
     var firstPinAttempt by remember { mutableStateOf("") }
     var isError by remember { mutableStateOf(false) }
+    var errorTrigger by remember { mutableIntStateOf(0) }
 
-    val coroutineScope = rememberCoroutineScope()
     val shakeOffset = remember { Animatable(0f) }
 
-    fun triggerError() {
-        isError = true
-        coroutineScope.launch {
+    LaunchedEffect(isError, errorTrigger) {
+        if (isError) {
             for (i in 0..2) {
-                shakeOffset.animateTo(20f, animationSpec = tween(50))
-                shakeOffset.animateTo(-20f, animationSpec = tween(50))
+                shakeOffset.animateTo(16f, animationSpec = tween(45))
+                shakeOffset.animateTo(-16f, animationSpec = tween(45))
             }
-            shakeOffset.animateTo(0f, animationSpec = tween(50))
+            shakeOffset.animateTo(0f, animationSpec = tween(45))
+            delay(205L)
+            pinInput = ""
+            firstPinAttempt = ""
+            isError = false
+            step = 1
+        } else {
+            shakeOffset.snapTo(0f)
         }
     }
 
@@ -95,6 +101,7 @@ fun PinSetupScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
                 .padding(24.dp)
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -181,9 +188,14 @@ fun PinSetupScreen(
                         for (key in row) {
                             PinKeyPadButton(
                                 text = key,
-                                isSubmitEnabled = pinInput.length in 4..6,
+                                isSubmitEnabled = !isError && pinInput.length in 4..6,
                                 onClick = {
-                                    isError = false
+                                    if (isError) {
+                                        isError = false
+                                        pinInput = ""
+                                        firstPinAttempt = ""
+                                        step = 1
+                                    }
                                     when (key) {
                                         "CLEAR" -> {
                                             if (pinInput.isNotEmpty()) {
@@ -200,9 +212,8 @@ fun PinSetupScreen(
                                                     if (firstPinAttempt == pinInput) {
                                                         onNavigateToChangePin()
                                                     } else {
-                                                        triggerError()
-                                                        pinInput = ""
-                                                        step = 1
+                                                        isError = true
+                                                        errorTrigger++
                                                     }
                                                 }
                                             }
